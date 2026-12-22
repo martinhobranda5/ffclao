@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { getDict } from '@/lib/i18n';
 import { first, getLang, type Params, type SearchParams } from '@/lib/page';
 import { MODES, type Tournament } from '@/lib/types';
@@ -16,7 +16,7 @@ export default async function TournamentsPage({ params, searchParams }: { params
   const t = getDict(lang);
   const mode = first(sp.mode);
   const status = first(sp.status);
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   let q = supabase.from('tournaments').select('*').neq('status', 'draft').order('starts_at', { ascending: false, nullsFirst: true });
   if (mode && (MODES as readonly string[]).includes(mode)) q = q.eq('mode', mode);

@@ -9,7 +9,7 @@ export default function LangSwitch({ lang }: { lang: Lang }) {
   const pathname = usePathname() || `/${lang}`;
   const rest = pathname.split('/').slice(2).join('/');
   return (
-    <div className="flex overflow-hidden rounded-md border border-line" role="group" aria-label="Idioma / Language">
+    <div className="flex shrink-0 overflow-hidden rounded-sm border border-line" role="group" aria-label="Idioma / Language">
       {LANGS.map((l) => (
         <Link
           key={l}

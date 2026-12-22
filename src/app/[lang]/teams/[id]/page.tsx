@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Trophy from '@/components/Trophy';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getDict } from '@/lib/i18n';
@@ -121,7 +122,7 @@ export default async function TeamPage({ params }: { params: Params<{ id: string
           <ul className="grid-cards">
             {[...champs].map((tid) => tours.get(tid)).filter((x2): x2 is Tournament => !!x2).map((tr) => (
               <li key={tr.id} className="card">
-                <div className="text-3xl" aria-hidden="true">🏆</div>
+                <Trophy size={34} className="mb-1" />
                 <b><Link href={`/${lang}/tournaments/${tr.slug}`} className="hover:text-violet-soft">{tr.name}</Link></b>
                 <div className="muted text-sm">{t.site.champion} · {t.modes[tr.mode]} · {fmtDate(tr.starts_at, lang)}</div>
               </li>

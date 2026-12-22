@@ -5,7 +5,12 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { getDict, isLang } from '@/lib/i18n';
 import { getViewer } from '@/lib/auth';
+import { Barlow, Barlow_Condensed, Exo_2 } from 'next/font/google';
 import Header from '@/components/Header';
+
+const display = Exo_2({ subsets: ['latin'], weight: ['700', '800'], style: ['italic'], variable: '--f-display', display: 'swap' });
+const label = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'], variable: '--f-label', display: 'swap' });
+const body = Barlow({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--f-body', display: 'swap' });
 
 // Todas as páginas dependem da sessão e da base de dados: nunca são pré-geradas.
 export const dynamic = 'force-dynamic';
@@ -29,15 +34,7 @@ export default async function LangLayout({ children, params }: { children: React
   const viewer = await getViewer();
 
   return (
-    <html lang={lang}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Exo+2:ital,wght@1,700;1,800&display=swap"
-        />
-      </head>
+    <html lang={lang} className={`${display.variable} ${label.variable} ${body.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Header lang={lang} t={t} viewer={viewer} />
         <main className="wrap flex-1 py-8 md:py-10">{children}</main>

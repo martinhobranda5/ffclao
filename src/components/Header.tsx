@@ -15,7 +15,7 @@ export default function Header({ lang, t, viewer }: { lang: Lang; t: Dict; viewe
     { href: `/${lang}/players`, label: t.nav.players },
     { href: `/${lang}/news`, label: t.site.news },
   ];
-  const navClass = 'rounded-md px-3 py-2 font-label text-[0.95rem] font-bold uppercase tracking-widest text-muted hover:bg-surface2 hover:text-fg';
+  const navClass = 'nav-link px-2 py-2 font-label text-[0.95rem] font-bold uppercase tracking-widest text-muted transition-colors hover:text-fg';
 
   const logoutForm = (
     <form action={logout}>
@@ -25,14 +25,14 @@ export default function Header({ lang, t, viewer }: { lang: Lang; t: Dict; viewe
   );
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur" style={{ top: 'env(safe-area-inset-top, 0px)' }}>
-      <div className="wrap relative flex h-16 items-center gap-3">
-        <Link href={`/${lang}`} className="flex items-center gap-2.5 font-display text-xl font-extrabold italic tracking-wide" aria-label="FFCLAO">
+    <header className="sticky top-0 z-20 border-b border-line bg-bg" style={{ top: 'env(safe-area-inset-top, 0px)' }}>
+      <div className="wrap relative flex h-16 items-center gap-2">
+        <Link href={`/${lang}`} className="flex shrink-0 items-center gap-2.5 font-display text-xl font-extrabold italic tracking-wide" aria-label="FFCLAO">
           <Image src="/logo.png" width={38} height={38} alt="" className="rounded-full" priority />
           <span>FFCL<b className="text-violet">AO</b></span>
         </Link>
 
-        <nav className="ml-4 hidden gap-1 md:flex" aria-label="Principal">
+        <nav className="ml-2 hidden gap-0.5 md:flex" aria-label="Principal">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={navClass}>{l.label}</Link>
           ))}
@@ -58,7 +58,7 @@ export default function Header({ lang, t, viewer }: { lang: Lang; t: Dict; viewe
 
         <details className="group md:hidden">
           <summary
-            className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-md border border-line [&::-webkit-details-marker]:hidden"
+            className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-sm border border-line [&::-webkit-details-marker]:hidden"
             aria-label={t.nav.menu}
           >
             <span className="relative block h-0.5 w-[18px] bg-fg before:absolute before:-top-1.5 before:block before:h-0.5 before:w-[18px] before:bg-fg before:content-[''] after:absolute after:top-1.5 after:block after:h-0.5 after:w-[18px] after:bg-fg after:content-['']" />

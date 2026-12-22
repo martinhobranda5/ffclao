@@ -37,7 +37,8 @@ export async function middleware(request: NextRequest) {
         },
       },
     });
-    await supabase.auth.getUser();
+    // Renova a sessão sem pedir nada à rede quando o token ainda é válido (verificação local).
+    await supabase.auth.getClaims();
   }
   return response;
 }
