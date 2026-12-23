@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { getDict } from '@/lib/i18n';
 import { countryName, first, getLang, type Params, type SearchParams } from '@/lib/page';
 import type { Profile, Team, TeamMember } from '@/lib/types';
@@ -12,7 +12,7 @@ export default async function PlayersPage({ params, searchParams }: { params: Pa
   const lang = await getLang(params);
   const sp = await searchParams;
   const t = getDict(lang);
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const q = (first(sp.q) ?? '').trim().replace(/[%,()]/g, '').slice(0, 20);
 
   let query = supabase.from('profiles').select('id, nickname, country, bio').order('nickname').limit(60);

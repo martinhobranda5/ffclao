@@ -1,5 +1,6 @@
 'use client';
 
+import Trophy from './Trophy';
 import { useState, type ReactNode } from 'react';
 
 export interface BSide { reg: string; name: string; logo: string | null; tag: string }
@@ -26,9 +27,9 @@ const clip = (c: number) =>
   `polygon(${c}px 0,calc(100% - ${c}px) 0,100% ${c}px,100% calc(100% - ${c}px),calc(100% - ${c}px) 100%,${c}px 100%,0 calc(100% - ${c}px),0 ${c}px)`;
 
 /** Duas linhas (de cima e de baixo) que se juntam numa só, rumo à ronda seguinte. */
-function Joiner() {
+function Joiner({ d = 0 }: { d?: number }) {
   return (
-    <div className="relative shrink-0" style={{ width: JOIN }} aria-hidden="true">
+    <div className="bk-in relative shrink-0" style={{ width: JOIN, ['--d' as string]: `${d}ms` }} aria-hidden="true">
       <span className="absolute left-0 top-1/4 h-0.5 w-1/2 bg-violet" />
       <span className="absolute left-0 top-3/4 h-0.5 w-1/2 bg-violet" />
       <span className="absolute left-1/2 top-1/4 h-1/2 w-0.5 -translate-x-1/2 bg-violet" />
@@ -103,10 +104,10 @@ export default function Bracket({ rounds, labels }: { rounds: BRound[]; labels: 
       {c > 0 && (
         <>
           <div className="flex flex-col justify-around">{slot(c - 1, 2 * i, side)}{slot(c - 1, 2 * i + 1, side)}</div>
-          <Joiner />
+          <Joiner d={c * 110 + 80} />
         </>
       )}
-      <div className="flex items-center py-1.5">{box(c, i)}</div>
+      <div className="bk-in flex items-center py-1.5" style={{ ['--d' as string]: `${c * 110}ms` }}>{box(c, i)}</div>
     </div>
   );
 
@@ -138,13 +139,13 @@ export default function Bracket({ rounds, labels }: { rounds: BRound[]; labels: 
 
           <div className="flex items-center justify-center">
             {slot(last - 1, 0, 'left')}
-            <div className="grid place-items-center font-display text-5xl font-extrabold italic text-violet" style={{ width: MID }} aria-hidden="true">✕</div>
+            <div className="bk-pop grid place-items-center font-display text-5xl font-extrabold italic text-violet" style={{ width: MID, ['--d' as string]: '700ms' }} aria-hidden="true">✕</div>
             {slot(last - 1, 1, 'right')}
           </div>
 
           {champion && (
-            <div className="mt-4 grid justify-items-center gap-1 text-center">
-              <span className="text-3xl" aria-hidden="true">🏆</span>
+            <div className="bk-in mt-4 grid justify-items-center gap-1 text-center" style={{ ["--d" as string]: "900ms" }}>
+              <Trophy size={44} className="bk-pop" />
               <span className="label">{labels.champion}</span>
               <b className="text-xl">{champion.name}</b>
             </div>

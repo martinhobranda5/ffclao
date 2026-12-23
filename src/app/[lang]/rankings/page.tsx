@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { getDict } from '@/lib/i18n';
 import { first, getLang, type Params, type SearchParams } from '@/lib/page';
 import { currentSeason, entrantNames } from '@/lib/queries';
@@ -13,7 +13,7 @@ export default async function RankingsPage({ params, searchParams }: { params: P
   const lang = await getLang(params);
   const sp = await searchParams;
   const t = getDict(lang);
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const { data: seasonRows } = await supabase.from('seasons').select('*').order('starts_on', { ascending: false });
   const seasons = (seasonRows ?? []) as Season[];

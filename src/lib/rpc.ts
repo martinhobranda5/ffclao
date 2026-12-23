@@ -1,4 +1,4 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { errorText, getDict, isLang, DEFAULT_LANG, type Lang } from '@/lib/i18n';
 import type { FormState } from '@/lib/action-state';
@@ -14,6 +14,7 @@ export async function rpc<T = unknown>(lang: Lang, fn: string, args: Record<stri
   const { data, error } = await supabase.rpc(fn, args);
   if (error) return { data: null, error: errorText(getDict(lang), error.message) };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { data: data as T, error: null };
 }
 

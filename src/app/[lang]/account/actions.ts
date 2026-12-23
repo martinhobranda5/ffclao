@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { errorText, getDict } from '@/lib/i18n';
 import { str, optStr, siteOrigin, type FormState } from '@/lib/action-state';
@@ -46,6 +46,7 @@ export async function register(_: FormState, fd: FormData): Promise<FormState> {
   if (error) return { error: errorText(t, error.message) };
   if (data.session) {
     revalidatePath(`/${lang}`, 'layout');
+    revalidateTag('public');
     redirect(`/${lang}/account`);
   }
   return { ok: t.auth.checkEmail };
@@ -61,6 +62,7 @@ export async function login(_: FormState, fd: FormData): Promise<FormState> {
   });
   if (error) return { error: errorText(t, error.message) };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   redirect(safeNext(str(fd, 'next'), `/${lang}/account`));
 }
 
@@ -69,6 +71,7 @@ export async function logout(fd: FormData) {
   const supabase = await createClient();
   await supabase.auth.signOut();
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   redirect(`/${lang}`);
 }
 
@@ -119,6 +122,7 @@ export async function updateProfile(_: FormState, fd: FormData): Promise<FormSta
     if (e2) return { error: /duplicate|unique/i.test(e2.message) ? t.errors.ff_id_taken : errorText(t, e2.message) };
   }
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.common.saved };
 }
 

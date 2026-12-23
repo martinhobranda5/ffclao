@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { errorText, getDict } from '@/lib/i18n';
 import { str, optStr, int, slugify, type FormState } from '@/lib/action-state';
@@ -72,6 +72,7 @@ export async function createTournament(_: FormState, fd: FormData): Promise<Form
     .single();
   if (error) return { error: errorText(t, error.message) };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   redirect(`/${lang}/admin/tournaments/${data.id}`);
 }
 
@@ -85,6 +86,7 @@ export async function setTournamentStatus(_: FormState, fd: FormData): Promise<F
   if (error) return { error: errorText(t, error.message) };
   if (!data?.length) return { error: t.errors.forbidden };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.admin.updated };
 }
 
@@ -115,6 +117,7 @@ export async function createMatch(_: FormState, fd: FormData): Promise<FormState
     await supabase.from('match_rooms').upsert({ match_id: data.id, room_id: roomId, room_password: optStr(fd, 'room_password') });
   }
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.admin.created };
 }
 
@@ -127,6 +130,7 @@ export async function saveRoom(_: FormState, fd: FormData): Promise<FormState> {
     .upsert({ match_id: str(fd, 'match_id'), room_id: optStr(fd, 'room_id'), room_password: optStr(fd, 'room_password') });
   if (error) return { error: errorText(t, error.message) };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.common.saved };
 }
 
@@ -138,6 +142,7 @@ export async function cancelMatch(_: FormState, fd: FormData): Promise<FormState
   if (error) return { error: errorText(t, error.message) };
   if (!data?.length) return { error: t.errors.forbidden };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.admin.updated };
 }
 
@@ -205,6 +210,7 @@ export async function setFeatured(_: FormState, fd: FormData): Promise<FormState
   const { error } = await supabase.from('tournaments').update({ is_featured: str(fd, 'value') === 'true' }).eq('id', str(fd, 'tournament_id'));
   if (error) return { error: errorText(t, error.message) };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.site.saved };
 }
 
@@ -219,6 +225,7 @@ async function writeContent(lang: ReturnType<typeof langOf>, table: string, row:
   const { error } = await supabase.from(table).insert(row);
   if (error) return { error: errorText(t, error.message) };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.site.created };
 }
 
@@ -272,6 +279,7 @@ export async function toggleContent(_: FormState, fd: FormData): Promise<FormSta
   const { error } = await supabase.from(table).update({ [field]: str(fd, 'value') === 'true' }).eq('id', str(fd, 'id'));
   if (error) return { error: errorText(t, error.message) };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.site.saved };
 }
 
@@ -284,6 +292,7 @@ export async function deleteContent(_: FormState, fd: FormData): Promise<FormSta
   const { error } = await supabase.from(table).delete().eq('id', str(fd, 'id'));
   if (error) return { error: errorText(t, error.message) };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.site.deleted };
 }
 
@@ -305,6 +314,7 @@ export async function setUserRole(_: FormState, fd: FormData): Promise<FormState
     if (ins.error) return { error: errorText(t, ins.error.message) };
   }
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.site.saved };
 }
 

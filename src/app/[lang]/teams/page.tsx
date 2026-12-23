@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { getDict } from '@/lib/i18n';
 import { getLang, type Params } from '@/lib/page';
 import type { Team } from '@/lib/types';
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Equipas' };
 export default async function TeamsPage({ params }: { params: Params }) {
   const lang = await getLang(params);
   const t = getDict(lang);
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const { data } = await supabase.from('teams').select('*').order('name').limit(200);
   const teams = (data ?? []) as Team[];

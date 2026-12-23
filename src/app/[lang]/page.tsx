@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { getDict } from '@/lib/i18n';
 import { getLang, type Params } from '@/lib/page';
 import { fmtDate } from '@/lib/queries';
@@ -10,7 +10,7 @@ import { Empty, TournamentCard } from '@/components/ui';
 export default async function Home({ params }: { params: Params }) {
   const lang = await getLang(params);
   const t = getDict(lang);
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const nowIso = new Date().toISOString();
   const [feat, nextQ, bn, an, sp] = await Promise.all([
@@ -35,27 +35,39 @@ export default async function Home({ params }: { params: Params }) {
 
   return (
     <div className="grid gap-14">
-      <section className="grid items-center gap-8 md:grid-cols-[1.2fr_0.8fr]">
+      <section className="relative grid gap-8 pt-2 md:grid-cols-[1.25fr_0.75fr] md:items-end">
         <div>
-          <span className="label">{t.home.kicker}</span>
-          <h1 className="mt-2.5">
+          <span className="label rise">{t.home.kicker}</span>
+          <h1 className="rise mt-2.5" style={{ '--d': '80ms' } as React.CSSProperties}>
             {t.home.titleA} <em className="text-violet">{t.home.titleB}</em>
           </h1>
-          <p className="muted mb-6 mt-4 max-w-[46ch] text-lg">{t.home.lead}</p>
-          <div className="flex flex-wrap gap-3">
+          <p className="muted rise mb-6 mt-4 max-w-[46ch] text-lg" style={{ '--d': '160ms' } as React.CSSProperties}>{t.home.lead}</p>
+          <div className="rise flex flex-wrap gap-3" style={{ '--d': '240ms' } as React.CSSProperties}>
             <Link href={`/${lang}/account/teams`} className="btn">{t.home.ctaTeam}</Link>
             <Link href={`/${lang}/tournaments`} className="btn btn-ghost">{t.home.ctaTour}</Link>
           </div>
         </div>
-        <div className="justify-self-center md:justify-self-end">
-          <Image
-            src="/logo.png"
-            width={320}
-            height={320}
-            alt="FFCLAO, Free Fire Competitive League AO"
-            className="aspect-square w-[min(76vw,320px)] rounded-full shadow-[0_0_0_1px_var(--color-line),0_0_90px_rgba(138,44,255,0.35)]"
-            priority
-          />
+        <div className="slash-in relative" style={{ '--d': '200ms' } as React.CSSProperties}>
+          {next ? (
+            <Link href={`/${lang}/tournaments/${next.slug}`} className="card block !p-0 hover:!translate-y-0" style={{ '--bc': 'var(--color-violet)' } as React.CSSProperties}>
+              <div className="flex items-center gap-4 border-b border-line p-4">
+                <Image src="/logo.png" width={56} height={56} alt="" className="size-14 shrink-0" />
+                <div className="min-w-0">
+                  <span className="label">{t.home.next}</span>
+                  <b className="block truncate text-lg">{next.name}</b>
+                </div>
+              </div>
+              <dl className="grid grid-cols-2 gap-px bg-line text-sm">
+                <div className="bg-surface p-3"><dt className="label">{t.modes[next.mode]}</dt><dd className="num font-bold">{fmtDate(next.starts_at, lang)}</dd></div>
+                <div className="bg-surface p-3"><dt className="label">{t.common.seeAll}</dt><dd className="font-bold text-violet-soft">&rarr;</dd></div>
+              </dl>
+            </Link>
+          ) : (
+            <div className="card flex items-center gap-4">
+              <Image src="/logo.png" width={64} height={64} alt="FFCLAO, Free Fire Competitive League AO" className="size-16 shrink-0" priority />
+              <b className="font-display text-xl italic">FFCLAO</b>
+            </div>
+          )}
         </div>
       </section>
 

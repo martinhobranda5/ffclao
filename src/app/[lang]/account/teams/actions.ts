@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { pickedFile, uploadImage } from '@/lib/upload';
 import { createClient } from '@/lib/supabase/server';
 import { errorText, getDict } from '@/lib/i18n';
@@ -71,5 +71,6 @@ export async function updateTeam(_: FormState, fd: FormData): Promise<FormState>
   if (error) return { error: /duplicate|unique/i.test(error.message) ? t.errors.team_name_or_tag_taken : /check/i.test(error.message) ? t.errors.invalid_team_data : errorText(t, error.message) };
   if (!data?.length) return { error: t.errors.not_captain };
   revalidatePath(`/${lang}`, 'layout');
+  revalidateTag('public');
   return { ok: t.common.saved };
 }

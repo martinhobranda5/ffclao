@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { getDict } from '@/lib/i18n';
 import { getLang, type Params } from '@/lib/page';
 import { fmtDate } from '@/lib/queries';
@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function News({ params }: { params: Params }) {
   const lang = await getLang(params);
   const t = getDict(lang);
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from('announcements').select('*').eq('published', true).in('locale', ['all', lang])
     .order('pinned', { ascending: false }).order('published_at', { ascending: false }).limit(60);
