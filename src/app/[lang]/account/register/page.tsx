@@ -22,7 +22,7 @@ export default async function RegisterPage({ params }: { params: Params }) {
           <input type="hidden" name="lang" value={lang} />
           <div className="field">
             <label htmlFor="nickname">{t.auth.nickname}</label>
-            <input id="nickname" name="nickname" required minLength={3} maxLength={20} pattern="[A-Za-z0-9_.\-]{3,20}" autoComplete="nickname" className="input" />
+            <input id="nickname" name="nickname" required minLength={1} maxLength={60} autoComplete="nickname" className="input" />
             <small>{t.auth.nicknameHelp}</small>
           </div>
           <div className="field">

@@ -118,6 +118,16 @@ await t('registo cria perfil e dados privados', async () => {
 await t('nickname repetido (maiúsculas/minúsculas) é recusado', async () => {
   await rejects(() => mkUser('dup', 'capitao1', '1000000099'), /nickname|duplicate|unique/i);
 });
+await t('nicknames com letras estilizadas, símbolos e espaço invisível são aceites', async () => {
+  await mkUser('fancy1', '\u3164\u3164', '1000000071');
+  await mkUser('fancy2', 'ᴋɪʟʟᴇʀ ꧁༒☬', '1000000072');
+  await mkUser('fancy3', 'A\u200BB', '1000000073');
+  const r = await su(`select count(*)::int as n from public.profiles where id = any($1)`, [[U.fancy1, U.fancy2, U.fancy3]]);
+  eq(r[0].n, 3);
+});
+await t('nickname com mais de 30 caracteres é recusado', async () => {
+  await rejects(() => mkUser('long', 'x'.repeat(31), '1000000074'), /nickname|check/i);
+});
 await t('ID de jogo repetido é recusado', async () => {
   await rejects(() => mkUser('dup2', 'OutroNick', '1000000001'), /ff_id|duplicate|unique/i);
 });
