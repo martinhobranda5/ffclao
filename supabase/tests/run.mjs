@@ -125,6 +125,11 @@ await t('nicknames com letras estilizadas, símbolos e espaço invisível são a
   const r = await su(`select count(*)::int as n from public.profiles where id = any($1)`, [[U.fancy1, U.fancy2, U.fancy3]]);
   eq(r[0].n, 3);
 });
+await t('nickname com espaços (meio, início e fim) é guardado como escrito', async () => {
+  await mkUser('sp', ' Rei  Do Mapa ', '1000000075');
+  const r = await su(`select nickname from public.profiles where id = $1`, [U.sp]);
+  eq(r[0].nickname, ' Rei  Do Mapa ');
+});
 await t('nickname com mais de 30 caracteres é recusado', async () => {
   await rejects(() => mkUser('long', 'x'.repeat(31), '1000000074'), /nickname|check/i);
 });

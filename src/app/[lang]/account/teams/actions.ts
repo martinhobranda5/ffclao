@@ -19,7 +19,7 @@ export async function createTeam(_: FormState, fd: FormData): Promise<FormState>
 
 export async function invitePlayer(_: FormState, fd: FormData): Promise<FormState> {
   const lang = langOf(fd);
-  return rpcState(lang, 'invite_player', { p_team: str(fd, 'team_id'), p_nickname: str(fd, 'nickname') }, getDict(lang).common.saved);
+  return rpcState(lang, 'invite_player', { p_team: str(fd, 'team_id'), p_nickname: String(fd.get('nickname') ?? '') }, getDict(lang).common.saved);
 }
 
 export async function revokeInvitation(_: FormState, fd: FormData): Promise<FormState> {
