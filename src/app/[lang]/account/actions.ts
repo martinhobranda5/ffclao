@@ -8,7 +8,8 @@ import { str, optStr, siteOrigin, type FormState } from '@/lib/action-state';
 import { langOf, rpcState } from '@/lib/rpc';
 
 const EMAIL = /^\S+@\S+\.\S+$/;
-const NICK = /^[A-Za-z0-9_.-]{3,20}$/;
+// Aceita qualquer carácter Unicode (letras estilizadas, símbolos, emojis, espaços invisíveis), sem caracteres de controlo.
+const NICK = /^[^\p{Cc}\p{Cs}]{1,30}$/u;
 const FFID = /^[0-9]{6,15}$/;
 
 function safeNext(next: string, fallback: string) {

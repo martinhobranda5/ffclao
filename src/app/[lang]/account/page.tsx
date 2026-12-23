@@ -49,7 +49,7 @@ export default async function AccountPage({ params }: { params: Params }) {
             <input type="hidden" name="lang" value={lang} />
             <div className="field">
               <label htmlFor="nickname">{t.auth.nickname}</label>
-              <input id="nickname" name="nickname" defaultValue={p?.nickname ?? ''} required pattern="[A-Za-z0-9_.\-]{3,20}" className="input" />
+              <input id="nickname" name="nickname" defaultValue={p?.nickname ?? ''} required className="input" />
               <small>{t.auth.nicknameHelp}</small>
             </div>
             <div className="field">
