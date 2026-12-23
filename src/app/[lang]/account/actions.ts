@@ -21,7 +21,7 @@ export async function register(_: FormState, fd: FormData): Promise<FormState> {
   const t = getDict(lang);
   const email = str(fd, 'email').toLowerCase();
   const password = String(fd.get('password') ?? '');
-  const nickname = str(fd, 'nickname');
+  const nickname = String(fd.get('nickname') ?? '');
   const ffId = str(fd, 'ff_id');
   const country = (str(fd, 'country') || 'AO').toUpperCase();
 
@@ -101,7 +101,7 @@ export async function resetPassword(_: FormState, fd: FormData): Promise<FormSta
 export async function updateProfile(_: FormState, fd: FormData): Promise<FormState> {
   const lang = langOf(fd);
   const t = getDict(lang);
-  const nickname = str(fd, 'nickname');
+  const nickname = String(fd.get('nickname') ?? '');
   const ffId = str(fd, 'ff_id');
   const locale = str(fd, 'locale') === 'en' ? 'en' : 'pt';
   if (!NICK.test(nickname)) return { error: t.errors.invalid_nickname };
